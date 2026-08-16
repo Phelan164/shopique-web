@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopique — Shopify AI Chatbot</title>
+    <meta
+      name="description"
+      content="Shopique AI turns store visitors into buyers with semantic search, product Q&A, and add to cart from chat."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="./media/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 2 4 14h7l-1 8 10-14h-7l0-6z" />
+        </svg>
+        Shopique
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a class="btn btn-sm" href="https://apps.shopify.com/shopique-ai">
+          Install on Shopify
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Shopify AI chatbot</p>
+          <h1>Your store’s smartest sales assistant.</h1>
+          <p class="lede">
+            Shopique AI turns every visitor into a buyer. It understands messy
+            questions, finds the right product, and can add it to cart from the
+            chat.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="https://apps.shopify.com/shopique-ai">
+              Install on Shopify
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path
+                  d="M3 8h10M9 4l4 4-4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </a>
+            <a class="ghost" href="#how">
+              See how it works
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                <path
+                  d="M4 6l4 4 4-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <aside class="chat" aria-label="Shopique chat preview">
+            <header>
+              <span class="live"></span>
+              Shopique
+              <small>Live</small>
+            </header>
+            <div class="thread">
+              <p class="bubble user">
+                Do you have any waterproof hiking boots under $120?
+              </p>
+              <p class="bubble bot">
+                Found 3 great options. Here’s the top pick:
+              </p>
+              <article class="product">
+                <img src="./media/jacket.jpg" alt="TrailPro X3 Boot" />
+                <div>
+                  <strong>TrailPro X3 Boot</strong>
+                  <span>Waterproof · Size 7–13</span>
+                  <b>$99.00</b>
+                </div>
+              </article>
+              <button class="btn btn-block" type="button">Add to Cart</button>
+            </div>
+            <div class="composer">
+              <span>Ask about any product…</span>
+              <span class="send" aria-hidden="true"></span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <p class="kicker">What it does</p>
+        <h2>Built for conversion, not just conversation.</h2>
+        <div class="cards">
+          <article class="card span-2">
+            <div>
+              <h3>Semantic Search</h3>
+              <p>
+                Understands intent and typos, then returns the products they
+                meant to find.
+              </p>
+            </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l5 5M11 8v6M8 11h6" />
+            </svg>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Q&amp;A Chat</h3>
+              <p>Answers stock, size, and shipping while they still have the tab open.</p>
+            </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h10v8H7l-3 3V6zM12 9h8v8l-3-3h-5V9z" />
+            </svg>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Add to Cart from Chat</h3>
+              <p>They can bag the item without leaving the conversation.</p>
+            </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 7h14l-1.2 9H7.1L5 7zM9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+            </svg>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Multi-Language</h3>
+              <p>Shoppers can ask in the language they already browse in.</p>
+            </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" />
+            </svg>
+          </article>
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <p class="kicker">Setup in minutes</p>
+        <h2>Three steps to a smarter store</h2>
+        <ol>
+          <li>
+            <span>01</span>
+            <h3>Install</h3>
+            <p>Add Shopique from the Shopify App Store. No theme rewrite.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>Customize</h3>
+            <p>Set greeting, language, and which pages show the widget.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>Convert</h3>
+            <p>Shoppers ask, get a match, and add to cart from the chat.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="cta">
+        <h2>Ready to sell smarter?</h2>
+        <p>
+          Join Shopify merchants using Shopique AI to convert more visitors into
+          customers.
+        </p>
+        <a class="btn btn-lg" href="https://apps.shopify.com/shopique-ai">
+          Install on Shopify — It’s Free
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path
+              d="M3 8h10M9 4l4 4-4 4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+        <small>Available on the Shopify App Store.</small>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 2 4 14h7l-1 8 10-14h-7l0-6z" />
+          </svg>
+          Shopique
+        </a>
+        <p>AI chat for Shopify product discovery.</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:shopiqueai@gmail.com">shopiqueai@gmail.com</a>
+        <p>HDB Bedok #01-3622, 704 Bedok Reservoir Road, Singapore 470704</p>
+      </div>
+      <div class="footer-legal">
+        <a href="https://privacy.shopiqueai.com/">Privacy Policy</a>
+        <span>© 2026 Shopique. All rights reserved.</span>
+      </div>
+    </footer>
+  </body>
+</html>
