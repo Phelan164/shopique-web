@@ -23,6 +23,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
         <a class="btn btn-sm" href="https://apps.shopify.com/shopique-ai">
           Install on Shopify
         </a>
@@ -169,6 +170,95 @@
         </ol>
       </section>
 
+      <section class="pricing" id="pricing">
+        <p class="kicker">Pricing</p>
+        <h2>Simple plans that grow with your store.</h2>
+        <p class="pricing-intro">
+          Start with a 14-day free trial of Growth — automatically moves to the
+          Free plan if you don’t upgrade.
+        </p>
+
+        <div class="billing-toggle" role="group" aria-label="Billing period">
+          <button type="button" class="billing-option is-active" data-billing="monthly" aria-pressed="true">
+            Monthly
+          </button>
+          <button type="button" class="billing-option" data-billing="yearly" aria-pressed="false">
+            Yearly
+            <span class="billing-badge">2 months free</span>
+          </button>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Free</h3>
+            <p class="price">
+              <span class="amount" data-monthly="$0" data-yearly="$0">$0</span>
+              <span class="period" data-monthly="/ forever" data-yearly="/ forever">/ forever</span>
+            </p>
+            <ul>
+              <li>100 AI text replies/month</li>
+              <li>Up to 2,000 parent products</li>
+              <li>Semantic search, Q&amp;A chat, Add to Cart, Multi-language</li>
+              <li>“Powered by Shopique” badge</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://apps.shopify.com/shopique-ai">
+              Install on Shopify
+            </a>
+          </article>
+
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p class="price">
+              <span class="amount" data-monthly="$9" data-yearly="$90">$9</span>
+              <span class="period" data-monthly="/ mo" data-yearly="/ yr">/ mo</span>
+            </p>
+            <ul>
+              <li>1,000 AI text replies/month</li>
+              <li>Up to 2,000 parent products</li>
+              <li>All Free features, no Shopique badge</li>
+            </ul>
+            <a class="btn" href="https://apps.shopify.com/shopique-ai">
+              Install on Shopify
+            </a>
+          </article>
+
+          <article class="price-card is-popular">
+            <p class="popular-label">Most Popular</p>
+            <h3>Growth</h3>
+            <p class="price">
+              <span class="amount" data-monthly="$29" data-yearly="$290">$29</span>
+              <span class="period" data-monthly="/ mo" data-yearly="/ yr">/ mo</span>
+            </p>
+            <ul>
+              <li>5,000 AI text replies/month</li>
+              <li>Up to 5,000 parent products</li>
+              <li>Includes voice &amp; photo product search (monthly allowance)</li>
+              <li>All Starter features</li>
+            </ul>
+            <a class="btn" href="https://apps.shopify.com/shopique-ai">
+              Start free trial
+            </a>
+          </article>
+
+          <article class="price-card">
+            <h3>Pro</h3>
+            <p class="price">
+              <span class="amount" data-monthly="$59" data-yearly="$590">$59</span>
+              <span class="period" data-monthly="/ mo" data-yearly="/ yr">/ mo</span>
+            </p>
+            <ul>
+              <li>15,000 AI text replies/month</li>
+              <li>Unlimited products</li>
+              <li>Larger voice &amp; photo monthly allowance</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn" href="https://apps.shopify.com/shopique-ai">
+              Install on Shopify
+            </a>
+          </article>
+        </div>
+      </section>
+
       <section class="cta">
         <h2>Ready to sell smarter?</h2>
         <p>
@@ -190,6 +280,38 @@
         <small>Available on the Shopify App Store.</small>
       </section>
     </main>
+
+    <script>
+      (function () {
+        var toggle = document.querySelector(".billing-toggle");
+        if (!toggle) return;
+
+        var options = toggle.querySelectorAll(".billing-option");
+        var amounts = document.querySelectorAll(".price .amount");
+        var periods = document.querySelectorAll(".price .period");
+
+        function setBilling(period) {
+          options.forEach(function (btn) {
+            var active = btn.getAttribute("data-billing") === period;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+
+          amounts.forEach(function (el) {
+            el.textContent = el.getAttribute("data-" + period);
+          });
+          periods.forEach(function (el) {
+            el.textContent = el.getAttribute("data-" + period);
+          });
+        }
+
+        options.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setBilling(btn.getAttribute("data-billing"));
+          });
+        });
+      })();
+    </script>
 
     <footer class="site-footer">
       <div class="footer-brand">

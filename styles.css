@@ -87,6 +87,7 @@ img {
 .hero,
 .features,
 .how,
+.pricing,
 .cta,
 .site-footer {
   width: min(1120px, calc(100% - 40px));
@@ -175,6 +176,17 @@ img {
   width: 100%;
 }
 
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: #fff;
+}
+
+.btn-ghost:hover {
+  background: #152019;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -200,6 +212,8 @@ img {
 .lede,
 .card p,
 .how p,
+.pricing-intro,
+.price-card ul,
 .cta p {
   color: var(--mute);
 }
@@ -228,13 +242,14 @@ img {
   position: relative;
   display: grid;
   place-items: center;
+  overflow: hidden;
 }
 
 .hero-visual::before {
   content: "";
   position: absolute;
-  width: 420px;
-  height: 420px;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(34, 197, 94, 0.22), transparent 68%);
   filter: blur(8px);
@@ -342,16 +357,183 @@ img {
 }
 
 .features,
-.how {
+.how,
+.pricing {
   padding: 40px 0 88px;
 }
 
 .features h2,
 .how h2,
+.pricing h2,
 .cta h2 {
   font-size: clamp(32px, 4vw, 48px);
   max-width: 16ch;
   margin-bottom: 28px;
+}
+
+.pricing h2 {
+  max-width: 18ch;
+  margin-bottom: 14px;
+}
+
+.pricing-intro {
+  max-width: 52ch;
+  margin-bottom: 28px;
+}
+
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 28px;
+  background: #0f1411;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.billing-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 160ms var(--ease), color 160ms var(--ease);
+}
+
+.billing-option:hover {
+  color: #fff;
+}
+
+.billing-option.is-active {
+  background: #18241c;
+  color: #fff;
+}
+
+.billing-option:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.billing-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.14);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+}
+
+.price-card.is-popular {
+  border-color: rgba(34, 197, 94, 0.45);
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.18),
+    0 18px 48px rgba(0, 0, 0, 0.28);
+  background: linear-gradient(180deg, #142018 0%, #111814 48%);
+}
+
+.popular-label {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.16);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.price-card h3 {
+  font-size: 20px;
+  padding-right: 96px;
+}
+
+.price-card:not(.is-popular) h3 {
+  padding-right: 0;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+}
+
+.price .amount {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.price .period {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.price-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.price-card li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.price-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.price-card .btn {
+  width: 100%;
+  margin-top: 8px;
 }
 
 .cards {
@@ -468,10 +650,17 @@ img {
   color: #fff;
 }
 
+@media (max-width: 1100px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 860px) {
   .hero,
   .cards,
   .how ol,
+  .pricing-grid,
   .site-footer {
     grid-template-columns: 1fr;
   }
@@ -488,6 +677,15 @@ img {
 
   .card.span-2 {
     grid-column: auto;
+  }
+
+  .billing-toggle {
+    width: 100%;
+  }
+
+  .billing-option {
+    flex: 1;
+    justify-content: center;
   }
 
   .site-footer {
